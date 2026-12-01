@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Word Formation Practice</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fffefb;--ink:#1f2a37;--mute:#64707d;--line:#ddd8cc;--acc:#2f5d8a;--accbg:#e3edf6;--ok:#1d7a46;--okbg:#dcf3e5;--bad:#b3322d;--badbg:#fbe4e2;--chip:#f0e6c8;--chipink:#5a4510;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15191f;--card:#1e242c;--ink:#e8ecf1;--mute:#98a3b0;--line:#323b46;--acc:#8db8e6;--accbg:#22364a;--ok:#6fd199;--okbg:#17382a;--bad:#f09590;--badbg:#42201f;--chip:#3b3320;--chipink:#f0d98f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15191f;--card:#1e242c;--ink:#e8ecf1;--mute:#98a3b0;--line:#323b46;--acc:#8db8e6;--accbg:#22364a;--ok:#6fd199;--okbg:#17382a;--bad:#f09590;--badbg:#42201f;--chip:#3b3320;--chipink:#f0d98f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:760px;margin:0 auto;padding:18px 14px 60px}
+h1{font-size:1.6rem;margin:6px 0 2px}
+.sub{color:var(--mute);font:0.9rem system-ui,sans-serif;margin:0 0 14px}
+nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;padding-top:6px}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;font:600 0.85rem system-ui,sans-serif;cursor:pointer}
+nav button.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+nav button small{font-weight:500;opacity:.8;margin-left:4px}
+.inst{font:600 1rem system-ui,sans-serif;margin:14px 0 4px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;border-left-width:5px}
+.q.ok{border-left-color:var(--ok);background:var(--okbg)}
+.q.bad{border-left-color:var(--bad);background:var(--badbg)}
+.q.rev{border-left-color:var(--acc);background:var(--accbg)}
+.chip{display:inline-block;background:var(--chip);color:var(--chipink);font:700 0.8rem system-ui,sans-serif;padding:2px 9px;border-radius:6px;margin-bottom:6px;letter-spacing:.03em}
+.q p{margin:0}
+.n{font:600 0.85rem system-ui,sans-serif;color:var(--mute);margin-right:4px}
+input{font:inherit;width:9.5em;max-width:100%;border:0;border-bottom:2px solid var(--acc);background:transparent;color:var(--ink);padding:0 4px;text-align:center;border-radius:0;outline:none}
+input:focus{background:var(--accbg)}
+.q.ok input{border-color:var(--ok)}.q.bad input{border-color:var(--bad)}
+.row{display:flex;gap:8px;align-items:center;margin-top:8px;font:0.85rem system-ui,sans-serif;flex-wrap:wrap}
+.row button{border:1px solid var(--line);background:transparent;color:var(--ink);padding:5px 11px;border-radius:7px;font:inherit;cursor:pointer}
+.msg{color:var(--mute)}.q.ok .msg{color:var(--ok)}.q.bad .msg{color:var(--bad)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;font-family:system-ui,sans-serif}
+.acts button{flex:1 1 120px;padding:12px;border-radius:9px;border:1px solid var(--acc);background:transparent;color:var(--acc);font:700 0.95rem system-ui,sans-serif;cursor:pointer}
+.acts .pri{background:var(--acc);color:var(--bg)}
+.score{font:700 1.05rem system-ui,sans-serif;text-align:center;margin-top:14px;min-height:1.5em}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>Word Formation Practice</h1>
+<p class="sub">Type the correct form of the word in bold. Press Enter or “Check” to see if you’re right.</p>
+<nav id="nav"></nav>
+<div id="view"></div>
+</main>
+<script>
+const EX=[
+{t:"Ex. 3",d:"People nouns",i:"Fill in the correct form of the words in bold forming nouns referring to people.",q:[
+["All new loans and mortgages need to be approved by the bank ___ first.","MANAGE",["manager"]],
+["___ broke into their flat and stole all their jewellery.","BURGLE",["burglars","burglar"]],
+["The first prize will be given to the ___ who gets all the answers to the quiz questions right.","CONTEST",["contestant"]],
+["You will never hear anything honest from John. He is a compulsive ___.","LIE",["liar"]],
+["___ are warning people about the dramatic effect global warming has on the environment.","SCIENCE",["scientists","scientist"]],
+["Pablo Picasso is considered one of the most influential ___ of the 20th century.","ART",["artists","artist"]],
+["Tom worked as a ___ journalist before getting a senior position in the media.","TRAIN",["trainee"]],
+["Jennifer was seriously overweight so she visited a ___ who put her on a healthy diet.","DIET",["dietician","dietitian"]],
+["Being a war ___, Paolo has found himself in hazardous situations.","CORRESPOND",["correspondent"]],
+["The ___ took beautiful photos of the bride and groom during their first dance as a married couple.","PHOTOGRAPH",["photographer"]]]},
+{t:"Ex. 4",d:"Nouns from verbs",i:"Fill in the correct form of the words in bold forming nouns from verbs.",q:[
+["The dress was sent over from Australia so the cost of the ___ was quite high.","POST",["postage"]],
+["Matt very quickly came to the ___ that Janet was lying.","CONCLUDE",["conclusion"]],
+["The ___ of our flight was delayed due to the fog.","ARRIVE",["arrival"]],
+["Carbohydrates should form the ___ of our daily diet.","BASE",["basis"]],
+["Ted found an interesting painting in the attic of his grandfather’s house which had been in ___ for decades.","STORE",["storage"]],
+["In second-hand bookshops you can buy valuable first ___ of well-known novels for a few pounds.","EDIT",["editions","edition"]],
+["We cannot proceed with the project until everyone is in ___.","AGREE",["agreement"]],
+["Elaine is a great cook and gets a lot of ___ out of creating the most amazing dishes.","PLEASE",["pleasure"]],
+["A new archaeological ___ has proved that there were people living in America even 30,000 years ago.","DISCOVER",["discovery"]],
+["The bride lost a lot of weight before her wedding day and so an ___ of her dress was required.","ALTER",["alteration"]],
+["Both teams gave a wonderful ___ in the match.","PERFORM",["performance"]],
+["While in London, we walked past the Prime Minister’s official ___ in Downing Street.","RESIDE",["residence"]]]},
+{t:"Ex. 5",d:"Nouns from adjectives",i:"Fill in the correct form of the words in bold forming nouns from adjectives.",q:[
+["You can tell that Ben has lived in Spain as he speaks the language with great ___.","FLUENT",["fluency"]],
+["No one can question the ___ of being able to buy goods over the Internet.","CONVENIENT",["convenience"]],
+["The woman couldn’t bear the sight of blood and lost ___.","CONSCIOUS",["consciousness"]],
+["The ___ of our customers are satisfied with our outstanding service and high-quality products.","MAJOR",["majority"]],
+["For their own ___, visitors of the zoo are required to keep away from the cages.","SAFE",["safety"]],
+["He is a man of ___ and incredible courage.","HONEST",["honesty"]],
+["His ___ does not allow him to talk about his work, but his musical compositions speak for themselves.","MODEST",["modesty"]],
+["There is a short-term ___ at the local post-office, in case you are interested.","VACANT",["vacancy"]],
+["We shouldn’t underestimate the ___ of regular exercise and healthy diet.","IMPORTANT",["importance"]],
+["James didn’t do well in his last performance but he is determined to achieve ___ next time.","PERFECT",["perfection"]]]},
+{t:"Ex. 7",d:"Adjectives from verbs",i:"Fill in the correct form of the words in bold forming adjectives from verbs.",q:[
+["Although they are twins, they are completely ___ from each other.","DIFFER",["different"]],
+["Andrew is one of the most sensitive and ___ men I’ve ever met.","CONSIDER",["considerate"]],
+["Jennifer simply never tells a ___ story as she is always trying to make the truth sound more exciting than it actually is.","BELIEVE",["unbelievable"]],
+["This remote part of the island is ___ only by boat.","ACCESS",["accessible"]],
+["Drama and art classes encourage young children to develop their ___ skills.","CREATE",["creative"]],
+["Brian works all day long and in the evenings he studies, but lately he finds this schedule to be a most ___ one.","EXHAUST",["exhausting"]],
+["His family are regularly telling James that his behaviour at times is very ___.","FOOL",["foolish"]],
+["The book I read last month was an ___ story of the character’s own personal experiences.","AUTOBIOGRAPHY",["autobiographical"]],
+["Sarah is definitely the safest driver I know as she is very ___ not to break any of the rules of the road.","CARE",["careful"]],
+["The long and hard climb left David ___ and exhausted.","BREATH",["breathless"]]]},
+{t:"Ex. 9",d:"Opposites",i:"Fill in the correct form of the words in bold forming the opposite from the words given.",q:[
+["Betty took the meat out of the freezer and let it ___ before cooking it.","FROST",["defrost"]],
+["Last winter John had a ski accident which was ___ as he missed the rest of the season.","CONVENIENT",["inconvenient"]],
+["Next week I will go to dinner with the ambassador and so I will have to wear a suit as ___ clothing is not appropriate for the occasion.","FORMAL",["informal"]],
+["Every year in December teenagers gather in the city centre to collect money for a charity, which is a ___ organisation.","PROFIT",["nonprofit"]],
+["My grandmother always says that manners are almost ___ in today’s world.","EXISTENT",["nonexistent"]],
+["One wonderful feature of new tube stations is the number of lifts that help to facilitate anyone with a ___.","ABILITY",["disability"]],
+["When Sarah quit her last job she didn’t think she would be ___ for so long.","EMPLOYED",["unemployed"]],
+["Being a doctor often involves working long and ___ hours.","REGULAR",["irregular"]],
+["Tina is always boasting about herself and her achievements. She is probably the most ___ person I know.","MODEST",["immodest"]],
+["John’s handwriting was totally ___ and so I found it impossible to read his letter.","LEGIBLE",["illegible"]],
+["Mary was ___ with the weather last summer as it rained everyday during her holidays.","LUCKY",["unlucky"]]]}
+];
+const norm=s=>s.toLowerCase().replace(/[^a-z]/g,"");
+let cur=0;const S=EX.map(e=>e.q.map(()=>({v:"",st:""}))); // st: ok|bad|rev
+const nav=document.getElementById("nav"),view=document.getElementById("view");
+const done=i=>S[i].filter(x=>x.st==="ok").length;
+function renderNav(){nav.innerHTML="";EX.forEach((e,i)=>{const b=document.createElement("button");b.className=i===cur?"on":"";b.innerHTML=e.t+"<small>"+done(i)+"/"+e.q.length+"</small>";b.onclick=()=>{cur=i;render()};nav.appendChild(b)})}
+function check(i,j,quiet){const s=S[i][j];if(!s.v.trim()){s.st="";return}s.st=EX[i].q[j][2].some(a=>norm(a)===norm(s.v))?"ok":"bad"}
+function paint(j){const e=EX[cur],s=S[cur][j],el=document.getElementById("q"+j);el.className="q "+s.st;
+ const m=el.querySelector(".msg");m.textContent=s.st==="ok"?"Correct!":s.st==="bad"?"Not quite — try again or tap Hint.":s.st==="rev"?"Answer: "+e.q[j][2][0]:"";
+ el.querySelector("input").readOnly=s.st==="rev";
+ const n=done(cur);document.getElementById("bar").style.width=n/e.q.length*100+"%";document.getElementById("score").textContent=n+" / "+e.q.length+" correct";renderNav()}
+function render(){const e=EX[cur];view.innerHTML='<div class="inst">'+e.t+" · "+e.i+'</div><div class="bar"><i id="bar"></i></div><div id="list"></div><div class="acts"><button class="pri" id="chk">Check all</button><button id="shw">Show answers</button><button id="rst">Start over</button></div><div class="score" id="score"></div>';
+ const L=document.getElementById("list");
+ e.q.forEach((q,j)=>{const d=document.createElement("div");d.id="q"+j;d.className="q";const [a,b]=q[0].split("___");
+  d.innerHTML='<span class="chip">'+q[1]+'</span><p><span class="n">'+(j+1)+'.</span>'+a+'<input autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Answer '+(j+1)+'">'+b+'</p><div class="row"><button class="ck">Check</button><button class="hn">Hint</button><span class="msg"></span></div>';
+  const inp=d.querySelector("input");inp.value=S[cur][j].v;
+  inp.oninput=()=>{S[cur][j].v=inp.value;S[cur][j].st="";paint(j)};
+  inp.onkeydown=ev=>{if(ev.key==="Enter"){check(cur,j);paint(j);const nx=document.querySelector("#q"+(j+1)+" input");if(nx&&S[cur][j].st==="ok")nx.focus()}};
+  d.querySelector(".ck").onclick=()=>{check(cur,j);paint(j)};
+  d.querySelector(".hn").onclick=()=>{const ans=q[2][0];d.querySelector(".msg").textContent="Hint: starts with “"+ans.slice(0,3)+"…” ("+ans.length+" letters)"};
+  L.appendChild(d)});
+ document.getElementById("chk").onclick=()=>{e.q.forEach((_,j)=>{if(S[cur][j].st!=="rev"){check(cur,j);paint(j)}})};
+ document.getElementById("shw").onclick=()=>{e.q.forEach((q,j)=>{if(S[cur][j].st!=="ok"){S[cur][j].st="rev";S[cur][j].v=q[2][0];document.querySelector("#q"+j+" input").value=q[2][0]}paint(j)})};
+ document.getElementById("rst").onclick=()=>{S[cur]=e.q.map(()=>({v:"",st:""}));render()};
+ e.q.forEach((_,j)=>paint(j));window.scrollTo({top:0})}
+render();
+</script>
+</body>
+</html>
